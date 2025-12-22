@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { ViewState } from '../types.ts';
+import { ViewState } from '../types';
 
 interface Feature {
   icon: string;

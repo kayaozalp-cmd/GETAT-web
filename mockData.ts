@@ -1,5 +1,5 @@
 
-import { Video, Infographic, MapLocation } from './types.ts';
+import { Video, Infographic, MapLocation } from './types';
 
 export const videos: Video[] = [
   {

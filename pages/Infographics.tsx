@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { infographics } from '../mockData.ts';
+import { infographics } from '../mockData';
 
 const Infographics: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);

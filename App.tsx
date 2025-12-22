@@ -1,10 +1,10 @@
 
 import React, { useState } from 'react';
-import Home from './pages/Home.tsx';
-import Videos from './pages/Videos.tsx';
-import Infographics from './pages/Infographics.tsx';
-import Practices from './pages/Practices.tsx';
-import { ViewState } from './types.ts';
+import Home from './pages/Home';
+import Videos from './pages/Videos';
+import Infographics from './pages/Infographics';
+import Practices from './pages/Practices';
+import { ViewState } from './types';
 
 const App: React.FC = () => {
   const [currentView, setCurrentView] = useState<ViewState>('home');
