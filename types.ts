@@ -30,8 +30,3 @@ export interface MapLocation {
 }
 
 export type ViewState = 'home' | 'videos' | 'infographics' | 'practices';
-
-export interface FilterState {
-  category: string;
-  search: string;
-}
