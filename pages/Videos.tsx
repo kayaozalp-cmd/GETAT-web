@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
-import { videos } from '../mockData';
-import { Video } from '../types';
+import { videos } from '../mockData.ts';
+import { Video } from '../types.ts';
 
 // Define explicit props interface for VideoCard
 interface VideoCardProps {
