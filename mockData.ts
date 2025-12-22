@@ -1,5 +1,5 @@
 
-import { Video, Infographic, MapLocation } from './types';
+import { Video, Infographic, MapLocation } from './types.ts';
 
 export const videos: Video[] = [
   {
@@ -99,47 +99,52 @@ export const infographics: Infographic[] = [
     id: 'info-1',
     title: 'Geleneksel ve Tamamlayıcı Tıp Uygulamaları Genel Rehberi',
     category: 'Genel Bilgilendirme',
-    image: 'https://r.resimlink.com/it47ehMmF.png'
+    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1600'
   },
   {
     id: 'info-2',
-    title: 'Hacamat (Kupa Tedavisi) ve Dikkat Edilmesi Gerekenler',
+    title: 'Hacamat Sonrası Dikkat Edilmesi Gerekenler',
     category: 'Hacamat',
-    image: 'https://r.resimlink.com/JhjUNOTK3VF.png'
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=1600'
   },
   {
     id: 'info-3',
-    title: 'Fitoterapi: Bitkilerle Tedavi ve Doğal Destekler',
-    category: 'Fitoterapi',
-    image: 'https://r.resimlink.com/DAj5h.png'
-  },
-  {
-    id: 'info-4',
-    title: 'Akupunktur ve Modern Tıp Uygulamaları',
+    title: 'Akupunkturun Etki Mekanizması',
     category: 'Akupunktur',
-    image: 'https://r.resimlink.com/c6y_W.png'
+    image: 'https://images.unsplash.com/photo-1514416432279-50fac261c7dd?auto=format&fit=crop&q=80&w=1600'
   }
 ];
 
+// Added missing locations export for MapPage.tsx
 export const locations: MapLocation[] = [
   {
-    id: '1',
-    name: 'Bilecik Şifa Merkezi',
-    address: 'Ertuğrulgazi, Atatürk Blv. No:12, Merkez/Bilecik',
-    lat: 48, 
-    lng: 58, 
+    id: 'loc-1',
+    name: 'Bilecik Devlet Hastanesi GETAT Ünitesi',
+    address: 'Ertuğrulgazi, Bilecik Devlet Hastanesi, 11000 Merkez/Bilecik',
+    lat: 45,
+    lng: 50,
     type: 'Akupunktur',
-    rating: 4.5,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD_I2s9wkynXsKrhzQbpsGxx0C7L87_UhIAhW5QOfLqef2IatCfa85rxhxgObzM33MS5qbqMpbUBfUOKFyXrAZ3qeFD6wN3ZXGCi9Pg1KrIb8T_02z8legavYldbWq1kGID8kR6IvNixv-GR8cksKGc3OpMBV8AfIV3a_pSVWuscO9lO9SGJmXukRxVdwdztxXcPDnWE_6TY9a5_KVTnXwZ6AFfEQxtGk02w9Cfqozh7xm-mYWux_b8blXYham4T6REsIcgbofgsun9'
+    rating: 4.8,
+    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800'
   },
   {
-    id: '2',
-    name: 'Doğal Terapi Kliniği',
-    address: 'Gazipaşa, Tevfikbey Cad. No:34, Merkez/Bilecik',
+    id: 'loc-2',
+    name: 'Şeyh Edebali GETAT Merkezi',
+    address: 'İstiklal, Tevfik Bey Cd. No:42, 11000 Merkez/Bilecik',
     lat: 35,
     lng: 42,
+    type: 'Hacamat',
+    rating: 4.9,
+    image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 'loc-3',
+    name: 'Bilecik Fitoterapi ve Danışmanlık',
+    address: 'Gazipaşa, 11000 Merkez/Bilecik',
+    lat: 55,
+    lng: 58,
     type: 'Fitoterapi',
-    rating: 4.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuChYrXeba3Ga8spzWOikfgLw11oDLw3sb5PfJHDHeJmKS5nTvQgiRJooJX1uEv5syDWNwEiCVNqWm7a0N3u-vAVBSd6qxeOhdnOaDa1L-tLZPQaPrDPBQINx4xQTWGL26eIdLrlHbiz1gIEuxSf8XDr3y1vmUehHy0jZx83ymt1AaN2cWM6ysH1_nbPBgONs5gL60rB49dmVZPhNZNJ88hI3IHlWIwUZaurZybE8WUvEsnZhHvDK28hMnttgOsEByFzfn_gnbzRi_qx'
+    rating: 4.7,
+    image: 'https://images.unsplash.com/photo-1563213126-a4273aed94a6?auto=format&fit=crop&q=80&w=800'
   }
 ];
