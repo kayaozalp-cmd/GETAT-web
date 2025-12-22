@@ -1,9 +1,12 @@
-import React from 'react';
+
+import React, { useState } from 'react';
 import { infographics } from '../mockData';
 
 const Infographics: React.FC = () => {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
   return (
-    <div className="flex flex-1 flex-col px-4 max-w-6xl mx-auto w-full py-8 animate-fade-in">
+    <div className="flex flex-1 flex-col px-4 max-w-6xl mx-auto w-full py-8 animate-fade-in relative">
        <div className="flex flex-wrap justify-between gap-4 mb-8">
          <div className="flex flex-col gap-2">
             <h1 className="text-4xl font-black text-gray-900 dark:text-white tracking-tight">İnfografik Kütüphanesi</h1>
@@ -31,48 +34,70 @@ const Infographics: React.FC = () => {
        </div>
 
        {/* Grid */}
-       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
           {infographics.map((item) => (
-             <div key={item.id} className="group relative aspect-[3/4] overflow-hidden rounded-2xl cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+             <div 
+               key={item.id} 
+               onClick={() => setSelectedImage(item.image)}
+               className="group relative aspect-video overflow-hidden rounded-[2rem] cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-500 border-4 border-white dark:border-gray-800"
+             >
                 <img 
                   src={item.image} 
                   alt={item.title} 
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                 
-                <div className="relative flex h-full flex-col justify-end p-5 z-10">
-                   <span className="inline-block px-2 py-1 mb-2 text-xs font-bold bg-primary text-white rounded-md w-fit uppercase tracking-wider">{item.category}</span>
-                   <h3 className="text-white text-lg font-bold leading-snug line-clamp-3 group-hover:text-primary-light transition-colors">{item.title}</h3>
+                <div className="relative flex h-full flex-col justify-end p-8 z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                   <span className="inline-block px-4 py-1.5 mb-3 text-[10px] font-black bg-primary text-white rounded-full w-fit uppercase tracking-widest shadow-lg">{item.category}</span>
+                   <h3 className="text-white text-xl font-black leading-tight group-hover:text-primary transition-colors drop-shadow-lg">{item.title}</h3>
                 </div>
 
                 {/* Overlay Actions */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 z-20">
-                   <button className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md hover:bg-white hover:text-primary transition-all transform hover:scale-110">
-                      <span className="material-symbols-outlined">visibility</span>
-                   </button>
-                   <button className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md hover:bg-white hover:text-primary transition-all transform hover:scale-110">
-                      <span className="material-symbols-outlined">download</span>
-                   </button>
+                <div className="absolute inset-0 flex items-center justify-center gap-4 bg-black/40 backdrop-blur-[4px] opacity-0 group-hover:opacity-100 transition-all duration-500 z-20">
+                   <div className="flex flex-col items-center gap-3">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-2xl transform scale-50 group-hover:scale-100 transition-all duration-500 delay-100">
+                         <span className="material-symbols-outlined text-3xl">zoom_in</span>
+                      </div>
+                      <span className="text-white text-xs font-black uppercase tracking-[0.2em] drop-shadow-md">Görseli Büyüt</span>
+                   </div>
                 </div>
              </div>
           ))}
        </div>
 
-       {/* Pagination */}
-       <div className="flex justify-center items-center gap-2 mt-10">
-          <button className="h-10 w-10 flex items-center justify-center rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors">
-             <span className="material-symbols-outlined">chevron_left</span>
-          </button>
-          {[1, 2, 3].map(page => (
-             <button key={page} className={`h-10 w-10 flex items-center justify-center rounded-lg font-bold transition-colors ${page === 1 ? 'bg-primary/20 text-primary-dark dark:text-primary' : 'hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
-                {page}
+       {/* Lightbox / Modal */}
+       {selectedImage && (
+          <div 
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 sm:p-10 animate-fade-in"
+            onClick={() => setSelectedImage(null)}
+          >
+             <button 
+               className="absolute top-6 right-6 h-12 w-12 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full text-white transition-all transform hover:rotate-90"
+               onClick={() => setSelectedImage(null)}
+             >
+                <span className="material-symbols-outlined text-3xl">close</span>
              </button>
-          ))}
-          <span className="text-gray-400">...</span>
-          <button className="h-10 w-10 flex items-center justify-center rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors">
-             <span className="material-symbols-outlined">chevron_right</span>
-          </button>
+             
+             <div className="relative w-full h-full flex items-center justify-center p-4">
+                <img 
+                  src={selectedImage} 
+                  alt="Enlarged view" 
+                  className="max-w-full max-h-full object-contain rounded-xl shadow-[0_0_100px_rgba(17,212,50,0.15)] animate-scale-in"
+                  onClick={(e) => e.stopPropagation()}
+                />
+             </div>
+
+             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/40 text-xs font-medium uppercase tracking-[0.3em] flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm">info</span>
+                Kapatmak için herhangi bir yere tıklayın
+             </div>
+          </div>
+       )}
+
+       {/* Simple Footer Text */}
+       <div className="mt-20 py-10 text-center border-t border-gray-100 dark:border-gray-800">
+          <p className="text-sm font-bold text-gray-400">Toplam {infographics.length} görsel listelendi.</p>
        </div>
     </div>
   );
